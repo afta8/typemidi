@@ -49,9 +49,11 @@ controller connected, or when reaching for one would interrupt the flow.
 1. Download the `TypeMIDI-<version>.zip` asset from the
    [latest release](https://github.com/afta8/typemidi/releases), unzip it, and
    move **TypeMIDI.app** to your **Applications** folder.
-2. TypeMIDI isn't notarized, so macOS blocks the first open. Clear it once —
-   **right-click** the app → **Open** → **Open** in the dialog. If macOS still
-   refuses, remove the quarantine flag and open it again:
+2. TypeMIDI isn't notarized, so macOS blocks the first open. Clear it once: try
+   to open the app (it'll be blocked), then go to **System Settings → Privacy &
+   Security**, scroll to the "TypeMIDI was blocked" message, and click **Open
+   Anyway** → confirm. (On macOS 14 and earlier you can instead **right-click**
+   the app → **Open** → **Open**.) Or remove the quarantine flag up front:
    ```
    xattr -dr com.apple.quarantine /Applications/TypeMIDI.app
    ```
@@ -147,7 +149,9 @@ A few `config.json` fields that aren't obvious from the JSON (which has no comme
   click **–** to remove it, then add it back — it re-prompts on next launch and
   works again.
 - **"TypeMIDI can't be opened" / unidentified developer:** that's the one-time
-  Gatekeeper step from install — right-click the app → **Open**, or run
+  Gatekeeper step from install — open **System Settings → Privacy & Security**
+  and click **Open Anyway** next to the TypeMIDI message (on macOS 14 and
+  earlier, right-click the app → **Open**), or run
   `xattr -dr com.apple.quarantine /Applications/TypeMIDI.app`.
 
 ## Developing
